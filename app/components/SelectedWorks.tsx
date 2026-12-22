@@ -9,13 +9,17 @@ const CARD_SIZES = "(max-width: 767px) 100vw, (max-width: 1439px) 50vw, 646px";
 
 function DivestMedia() {
   return (
-    <Image
-      src="/assets/work-divest.png"
-      alt="Divest app shown on a phone held up to camera"
-      fill
-      sizes={CARD_SIZES}
-      className="object-cover"
-    />
+    /* The case study's own canvas colour, dark in both themes like the app. */
+    <div className="flex size-full items-center justify-center bg-[#0E0E0E]">
+      <Image
+        src="/assets/divest/rebrand-hero.webp"
+        alt="Two phones showing the new dark Divest app: Private Banking and Crypto to Cash"
+        width={1586}
+        height={1643}
+        sizes={CARD_SIZES}
+        className="h-[88%] w-auto max-w-none"
+      />
+    </div>
   );
 }
 
@@ -119,7 +123,7 @@ const PROJECTS: Project[] = [
     title: "Divest",
     href: "/work/divest",
     description:
-      "Bridging the gap between fiat currencies and digital assets, making it easy to move value across borders.",
+      "Rebranding Crypto to Cash and Private Banking to win high-net-worth clients, with a dark-mode-only app.",
     media: <DivestMedia />,
   },
   {
