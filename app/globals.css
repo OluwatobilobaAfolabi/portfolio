@@ -50,6 +50,14 @@
   --color-cv-prod: #7240f0;
   --color-cv-ai: #0b7a5f;
 
+  /* Case-study pages (components/case-study/sections.tsx). */
+  --color-cs-bg: #ffffff;
+  --color-cs-band: #f4f3f8;
+  --color-cs-ink: #0e0e0e;
+  --color-cs-body: #46434d;
+  --color-cs-line: #dcd9e3;
+  --color-cs-quiet: #6b6774;
+
   /* Type. Bricolage Grotesque for headings, Work Sans for everything else.
      The logo and grotesk stacks only set the Transcripts and Zeus brand
      lettering. */
@@ -102,6 +110,18 @@
   --color-cv-dim: #9aa1ad;
   --color-cv-select: #5b82ff;
   --color-cv-measure: #ff6b82;
+}
+
+/* Dark case-study colours: Divest's own palette. `.cs-dark` pins a page to them
+   whatever the site theme. */
+.dark,
+.cs-dark {
+  --color-cs-bg: #0e0e0e;
+  --color-cs-band: #1b1b1b;
+  --color-cs-ink: #ffffff;
+  --color-cs-body: #d0d0d0;
+  --color-cs-line: #2e2e2e;
+  --color-cs-quiet: #9d9d9d;
 }
 
 @layer base {
