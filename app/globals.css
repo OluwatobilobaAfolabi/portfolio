@@ -9,28 +9,21 @@
      Every one of these is re-pointed under `.dark` below, so components style
      themselves with tokens and never need a `dark:` colour utility. */
   --color-canvas: #ffffff;
-  --color-shell: #ffffff;
   --color-ink: #000000;
-  --color-muted: #808080;
   --color-accent: #0056f8;
-  --color-surface: #f5f5f5;
   --color-night: #1e202b;
   --color-hairline: #525252;
-  --color-paper: #fafafa;
   --color-dash: #d5d5d5;
   --color-sky: #7bc5ff;
   --color-deep: #0d4b72;
-  --color-plum: #301a4b;
-  --color-mint: #6fd58b;
-  --color-band-muted: #b3b3b3;
-  /* Zeus brand orange — the case study's hero band. A brand colour, so it is
+  /* Zeus brand orange — the case study's ideas band. A brand colour, so it is
      deliberately left out of the .dark overrides. */
   --color-zeus: #ffa902;
-  /* Bitcoin orange — the Transcripts metrics band. Brand, so not in .dark. */
+  /* Bitcoin orange — the Transcripts improvements band. Brand, so not in .dark. */
   --color-btc: #f7931a;
 
   /* "Live File" canvas palette — the home page only. The case-study pages
-     still use the Figma tokens above, so these are additive, not a repoint. */
+     use the cs-* tokens below. */
   --color-cv-bg: #eef0f3;
   --color-cv-dot: #c6cbd4;
   --color-cv-panel: #ffffff;
@@ -79,23 +72,15 @@
  */
 .dark {
   --color-canvas: #0e0e10;
-  --color-shell: #17171b;
   --color-ink: #f2f2f0;
-  --color-muted: #9b9b9b;
   --color-accent: #1463ff;
-  --color-surface: #1b1b1f;
   --color-night: #232634;
   --color-hairline: #56565f;
-  --color-paper: #151518;
   --color-dash: #3c3c43;
   /* The Cardplug metrics band flips: pale-blue ground with deep-blue type
      becomes a deep ground with pale type. */
   --color-sky: #0f2f4a;
   --color-deep: #a8d4f5;
-  /* Divest's band was already dark; it only needs to sit off the canvas. */
-  --color-plum: #2a1642;
-  --color-mint: #6fd58b;
-  --color-band-muted: #b3b3b3;
 
   /* Canvas palette, dark. Panel vs canvas is only ~1.19:1 on luminance, so the
      artboard's edge is carried by its border rather than by fill alone. The
@@ -153,38 +138,21 @@
     transition: none !important;
   }
 
-  /* Monochrome UI glyphs ship from Figma with baked-in black fills, so they are
-     flipped rather than re-exported. Artwork with real colour is left alone. */
-  .glyph-mono {
-    filter: none;
-  }
-
-  .dark .glyph-mono {
-    filter: invert(1);
-  }
-
-  /* Case-study stills carry their light artboard background in the exported
-     pixels. Rather than dim them — which would misrepresent the work — they get
-     a soft frame in dark mode so they read as intentional light panels instead
-     of blown-out slabs. */
-  .dark .artboard {
-    border-radius: 16px;
-    box-shadow: 0 0 0 1px var(--color-dash);
-  }
-
-  /* Phone-frame exports have a black bezel that vanishes on the dark canvas.
-     The radius is the frame's own 40px over 272 x 589, kept as a ratio so it
-     tracks the image at any width. */
-  .dark .phone-shot {
-    border-radius: 14.7% / 6.79%;
-    box-shadow: 0 0 0 1px var(--color-dash);
+  /* Phone-frame exports carry white corners, so they are clipped to the frame's
+     own radius, measured from the export and kept as a ratio so it tracks the
+     image at any width. The black bezel also needs an edge on dark. */
+  .phone-shot {
+    border-radius: 15.1% / 6.97%;
   }
 
   /* Later frames draw their bezel as an outside stroke, so the export is the
-     bezel's own outline — a tighter ~25px corner on a 284 x 601 box. The
-     exports carry white corners, so the clip has to match or they show. */
-  .dark .phone-shot--outset {
-    border-radius: 8.8% / 4.16%;
+     bezel's own outline, with a tighter corner. */
+  .phone-shot--outset {
+    border-radius: 10.6% / 5%;
+  }
+
+  .dark .phone-shot {
+    box-shadow: 0 0 0 1px var(--color-dash);
   }
 
   /* Tablet mockups: the radius is set inline (it differs per frame height);
