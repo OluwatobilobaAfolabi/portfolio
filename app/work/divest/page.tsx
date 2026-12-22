@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Bricolage_Grotesque, Work_Sans } from "next/font/google";
 import CaseStudyNav from "@/app/components/case-study/CaseStudyNav";
 
 export const metadata: Metadata = {
@@ -9,34 +8,15 @@ export const metadata: Metadata = {
     "How Divest rebranded Crypto to Cash and Private Banking to win high-net-worth clients, with a dark-mode-only app built with Claude.",
 };
 
-/* The rebrand's own faces, loaded for this page only. */
-const bricolage = Bricolage_Grotesque({
-  subsets: ["latin"],
-  axes: ["opsz"],
-  variable: "--font-bricolage",
-  display: "swap",
-});
-
-const workSans = Work_Sans({
-  subsets: ["latin"],
-  variable: "--font-work-sans",
-  display: "swap",
-});
-
 /*
  * This page is dark in both themes, because the case study is about Divest
  * going dark mode only. Its colours are therefore literal values from the
  * design rather than the site's theme tokens.
- *
- * The heading utilities are marked important to beat the unlayered Audiowide
- * rule in globals.css.
  */
-const DISPLAY =
-  "font-[family-name:var(--font-bricolage)]! font-semibold! text-balance";
-const H2 = `${DISPLAY} text-[clamp(34px,4vw,54px)] leading-[1.06] tracking-[-0.025em]!`;
-const H3 = `${DISPLAY} text-[32px] leading-[1.15] tracking-[-0.015em]!`;
-const LABEL =
-  "font-[family-name:var(--font-work-sans)]! font-semibold! tracking-normal!";
+const DISPLAY = "font-display font-semibold text-balance";
+const H2 = `${DISPLAY} text-[clamp(34px,4vw,54px)] leading-[1.06] tracking-[-0.025em]`;
+const H3 = `${DISPLAY} text-[32px] leading-[1.15] tracking-[-0.015em]`;
+const LABEL = "font-semibold";
 
 const CONTAINER = "mx-auto w-full max-w-[1280px] px-6 md:px-10";
 const TWO_UP =
@@ -174,7 +154,7 @@ export default function DivestCaseStudy() {
     <>
       <main
         id="top"
-        className={`${bricolage.variable} ${workSans.variable} overflow-hidden bg-[#0E0E0E] font-[family-name:var(--font-work-sans)] text-[18px] leading-[1.6] text-white`}
+        className="overflow-hidden bg-[#0E0E0E] text-[18px] leading-[1.6] text-white"
       >
         {/* Intro */}
         <section
@@ -183,7 +163,7 @@ export default function DivestCaseStudy() {
           <div className="flex flex-col gap-7">
             <p className={`font-medium ${SOFT}`}>Divest rebrand, 2026</p>
             <h1
-              className={`${DISPLAY} text-[clamp(44px,6vw,84px)] leading-none tracking-[-0.03em]!`}
+              className={`${DISPLAY} text-[clamp(44px,6vw,84px)] leading-none tracking-[-0.03em]`}
             >
               Making Divest feel like a private bank
             </h1>

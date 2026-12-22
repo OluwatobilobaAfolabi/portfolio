@@ -1,20 +1,19 @@
 import type { Metadata } from "next";
-import {
-  Audiowide,
-  Instrument_Sans,
-  JetBrains_Mono,
-  Newsreader,
-  Ubuntu,
-} from "next/font/google";
+import { Bricolage_Grotesque, Ubuntu, Work_Sans } from "next/font/google";
 import "./globals.css";
 
-/* Stand-in for "Test Martina Plantijn" — a Plantin-derived serif with a true
-   italic, which the display headings rely on. */
-const newsreader = Newsreader({
+/* Headings, across the whole site. */
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  style: ["normal", "italic"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-newsreader",
+  axes: ["opsz"],
+  variable: "--font-bricolage",
+  display: "swap",
+});
+
+/* Everything else. */
+const workSans = Work_Sans({
+  subsets: ["latin"],
+  variable: "--font-work-sans",
   display: "swap",
 });
 
@@ -24,30 +23,6 @@ const ubuntu = Ubuntu({
   style: ["italic"],
   weight: ["700"],
   variable: "--font-ubuntu",
-  display: "swap",
-});
-
-/* "Live File" faces — the home page. Its headings use the display serif, so
-   they match the case studies. */
-const instrumentSans = Instrument_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-instrument-sans",
-  display: "swap",
-});
-
-/* Heading-face trial: every h1–h6 is set in Audiowide (see globals.css). */
-const audiowide = Audiowide({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-audiowide",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-jetbrains-mono",
   display: "swap",
 });
 
@@ -63,7 +38,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${newsreader.variable} ${ubuntu.variable} ${instrumentSans.variable} ${jetbrainsMono.variable} ${audiowide.variable}`}
+      className={`${bricolage.variable} ${workSans.variable} ${ubuntu.variable}`}
       suppressHydrationWarning
     >
       <head>

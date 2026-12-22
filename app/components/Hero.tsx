@@ -44,7 +44,7 @@ export default function Hero() {
 
         <div className="flex flex-col gap-2">
           {/* Frame label, the way a design tool names the artboard */}
-          <p className="flex items-center gap-2 font-cv-mono text-[12px] text-cv-select">
+          <p className="flex items-center gap-2 text-[12px] text-cv-select">
             <svg
               width="12"
               height="12"
@@ -62,10 +62,10 @@ export default function Hero() {
           {/* The artboard. The headline scales with it (cqw) so "Complex
               problems," holds one line however wide the side panels leave it. */}
           <div className="@container relative rounded border border-solid border-cv-line bg-cv-panel px-6 py-10 shadow-[0_30px_60px_rgba(21,23,28,0.08)] sm:px-10 lg:px-14 lg:py-14">
-            <h1 className="hero-title font-display text-[clamp(2.5rem,11.4cqw,88px)] leading-[1] font-medium tracking-[-0.025em] text-cv-ink">
+            <h1 className="font-display text-[clamp(2rem,11cqw,84px)] leading-none font-semibold tracking-[-0.03em] text-cv-ink">
               Complex problems,
               <br />
-              <em className="font-medium italic text-cv-select">made intuitive.</em>
+              <em className="text-cv-select not-italic">made intuitive.</em>
               <span
                 aria-hidden
                 className="cv-caret ml-2 inline-block h-[0.78em] w-[4px] translate-y-[0.08em] bg-cv-select align-baseline"
@@ -83,7 +83,7 @@ export default function Hero() {
                     <span className="absolute -top-px -left-[7px] block h-[2px] w-4 bg-cv-measure" />
                     <span className="absolute -bottom-px -left-[7px] block h-[2px] w-4 bg-cv-measure" />
                   </span>
-                  <span className="ml-1.5 rounded bg-cv-measure-fill px-1.5 py-0.5 font-cv-mono text-[11px] text-white">
+                  <span className="ml-1.5 rounded bg-cv-measure-fill px-1.5 py-0.5 text-[11px] text-white">
                     48
                   </span>
                 </span>
@@ -151,7 +151,7 @@ export default function Hero() {
                   ))}
                   <span
                     aria-hidden
-                    className="absolute -bottom-[34px] left-1/2 -translate-x-1/2 rounded bg-cv-select-fill px-2 py-[3px] font-cv-mono text-[11px] whitespace-nowrap text-white"
+                    className="absolute -bottom-[34px] left-1/2 -translate-x-1/2 rounded bg-cv-select-fill px-2 py-[3px] text-[11px] whitespace-nowrap text-white"
                   >
                     5 yrs × ∞ iterations
                   </span>

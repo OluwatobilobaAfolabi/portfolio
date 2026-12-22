@@ -4,7 +4,7 @@ import BottomNav from "./components/BottomNav";
 
 export default function Home() {
   return (
-    <div className="cv-dots min-h-screen font-cv-sans">
+    <div className="cv-dots min-h-screen">
       <main
         id="top"
         className="mx-auto w-full max-w-[1440px] px-6 pt-20 pb-[136px] md:px-8 lg:px-6"

@@ -91,7 +91,7 @@ export function LayersPanel() {
     <PanelShell
       title={
         <div className="flex items-center gap-2.5">
-          <span className="flex size-[26px] items-center justify-center rounded-[7px] bg-cv-ink font-display text-[17px] font-medium italic text-cv-panel">
+          <span className="flex size-[26px] items-center justify-center rounded-[7px] bg-cv-ink font-display text-[17px] font-semibold text-cv-panel">
             A
           </span>
           <span className="flex flex-col">
@@ -101,8 +101,8 @@ export function LayersPanel() {
         </div>
       }
     >
-      <div className="flex flex-col gap-0.5 px-2 py-2.5 font-cv-mono text-[12px] text-cv-ink">
-        <span className="px-2 py-1 font-cv-sans text-[11px] font-semibold tracking-[0.06em] text-cv-dim uppercase">
+      <div className="flex flex-col gap-0.5 px-2 py-2.5 text-[12px] text-cv-ink">
+        <span className="px-2 py-1 text-[11px] font-semibold tracking-[0.06em] text-cv-dim uppercase">
           Layers
         </span>
         <span className="flex items-center gap-2 rounded-md bg-cv-select-fill px-2 py-1.5 text-white">
@@ -151,7 +151,7 @@ export function InspectPanel() {
         </span>
       }
     >
-      <dl className="grid grid-cols-[88px_1fr] gap-x-2 gap-y-2.5 px-4 pt-3 pb-4 font-cv-mono text-[12px]">
+      <dl className="grid grid-cols-[88px_1fr] gap-x-2 gap-y-2.5 px-4 pt-3 pb-4 text-[12px]">
         {SPECS.map(([key, value]) => (
           <div key={key} className="contents">
             <dt className="text-cv-dim">{key}</dt>
