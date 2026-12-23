@@ -1,11 +1,12 @@
 import Image from "next/image";
+import ViciadMotion from "./viciad/ViciadMotion";
 import WorkCard from "./WorkCard";
 
 /* Artwork sizes are expressed in cqw against the 646px-wide media window of
    the artboard, so every composition keeps its designed proportions as the
    grid narrows. */
 
-const CARD_SIZES = "(max-width: 767px) 100vw, (max-width: 1439px) 50vw, 646px";
+const CARD_SIZES = "(max-width: 767px) 100vw, 50vw";
 
 function DivestMedia() {
   return (
@@ -40,6 +41,34 @@ function CardplugMedia() {
         sizes={CARD_SIZES}
         className="object-cover"
       />
+    </div>
+  );
+}
+
+/** The live opening of the new homepage, running on a laptop. */
+function ViciadMedia() {
+  return (
+    <div className="relative flex size-full flex-col items-center justify-center bg-black">
+      {/* Lid: the bezel, a camera and a 16:10 screen */}
+      <div className="w-[87%] rounded-t-[2.8cqw] bg-[#17181B] px-[1.5cqw] pb-[1.8cqw] shadow-[inset_0_0_0_1px_#55585F]">
+        <span
+          aria-hidden
+          className="mx-auto my-[0.75cqw] block size-[0.7cqw] rounded-full bg-[#34363C]"
+        />
+        <ViciadMotion
+          sizes="(max-width: 767px) 84vw, 42vw"
+          className="aspect-[1374/859] rounded-[0.6cqw]"
+          buttonClassName="right-1.5 bottom-1.5 sm:right-4 sm:bottom-4 bg-white text-[#0A0A0A] hover:bg-[#E3E3DF] focus-visible:outline-white"
+        />
+      </div>
+      {/* Base, with the notch that opens it */}
+      <div
+        aria-hidden
+        data-paint="#BEC0BC"
+        className="flex h-[2.4cqw] w-[97%] justify-center rounded-t-[0.4cqw] rounded-b-[2.2cqw] bg-linear-to-b from-[#DCDDDA] to-[#9FA19D]"
+      >
+        <span className="block h-[0.95cqw] w-[15%] rounded-b-[0.9cqw] bg-[#8C8E8A]" />
+      </div>
     </div>
   );
 }
@@ -88,7 +117,7 @@ function ZeusMedia() {
         aria-hidden
         width={1000}
         height={1131}
-        sizes="(max-width: 767px) 109vw, (max-width: 1439px) 55vw, 701px"
+        sizes="(max-width: 767px) 109vw, 55vw"
         className="pointer-events-none absolute top-0 left-[-4.23%] h-[111.92%] w-[108.46%] max-w-none object-cover"
       />
       <div className="absolute left-1/2 top-1/2 flex w-[50.619cqw] -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-[2.477cqw]">
@@ -109,8 +138,6 @@ function ZeusMedia() {
 }
 
 type Project = {
-  /** The artboard's name on the canvas. */
-  frame: string;
   title: string;
   description: string;
   media: React.ReactNode;
@@ -119,7 +146,6 @@ type Project = {
 
 const PROJECTS: Project[] = [
   {
-    frame: "Divest.fig",
     title: "Divest",
     href: "/work/divest",
     description:
@@ -127,7 +153,6 @@ const PROJECTS: Project[] = [
     media: <DivestMedia />,
   },
   {
-    frame: "Cardplug.fig",
     title: "Cardplug Mobile App Redesign",
     href: "/work/cardplug",
     description:
@@ -135,7 +160,13 @@ const PROJECTS: Project[] = [
     media: <CardplugMedia />,
   },
   {
-    frame: "BitcoinTranscripts.fig",
+    title: "Viciad Website Redesign",
+    href: "/work/viciad",
+    description:
+      "A new website and a revised logo that make a Nigerian engineering and construction company look as solid as its work.",
+    media: <ViciadMedia />,
+  },
+  {
     href: "/work/transcripts",
     title: "Bitcoin Transcripts 2.0",
     description:
@@ -143,14 +174,12 @@ const PROJECTS: Project[] = [
     media: <TranscriptsMedia />,
   },
   {
-    frame: "Bitsacco.fig",
     title: "Bitsacco 2.0",
     description:
       "Bitsacco is a platform that aims to revolutionise personal and collective savings in Bitcoin.",
     media: <BitsaccoMedia />,
   },
   {
-    frame: "ZeusWallet.fig",
     href: "/work/zeus",
     title: "Zeus Wallet - Bitcoin Designathon ’25",
     description:
@@ -161,24 +190,14 @@ const PROJECTS: Project[] = [
 
 export default function SelectedWorks() {
   return (
-    <section id="projects" className="flex scroll-mt-10 flex-col items-start gap-8">
-      <div className="flex flex-col gap-2">
-        <p className=" text-[12px] text-cv-dim">6 frames · Page 1</p>
-        <h2 className="font-display text-[clamp(2rem,4.5vw,64px)] leading-[1.05] font-semibold tracking-[-0.025em] text-cv-ink">
-          Selected <em className="text-cv-select not-italic">Works</em>
-        </h2>
-      </div>
+    <section>
+      <h1 className="font-display text-[clamp(3rem,11.5vw,15rem)] leading-[0.9] font-bold tracking-[-0.04em] text-cv-ink uppercase">
+        Selected <span className="font-light text-cv-select">Works</span>
+      </h1>
 
-      <div className="grid w-full grid-cols-1 items-stretch gap-x-6 gap-y-12 md:grid-cols-2">
-        {PROJECTS.map((project) => (
-          <WorkCard
-            key={project.title}
-            frame={project.frame}
-            title={project.title}
-            description={project.description}
-            media={project.media}
-            href={project.href}
-          />
+      <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-16 md:auto-rows-fr md:grid-cols-2 lg:mt-14 lg:gap-y-24">
+        {PROJECTS.map((project, i) => (
+          <WorkCard key={project.title} number={i + 1} {...project} />
         ))}
       </div>
     </section>

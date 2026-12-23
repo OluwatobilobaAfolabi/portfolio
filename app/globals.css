@@ -189,6 +189,13 @@
   animation: cv-blink 1s steps(1) infinite;
 }
 
+/* The arrow on the scroll hint. */
+@keyframes cv-nudge {
+  50% {
+    transform: translateY(4px);
+  }
+}
+
 /* Collaborator cursors drifting over the canvas. */
 @keyframes cv-drift-a {
   0%,
@@ -246,4 +253,16 @@
   .cv-cursor-c {
     animation: none;
   }
+}
+
+/* The loader shows only while <html> asks for it, so it never appears without
+   scripts. The page holds still until it starts to lift. */
+.cv-loader {
+  display: none;
+}
+[data-loading] .cv-loader {
+  display: block;
+}
+[data-loading=""] {
+  overflow: hidden;
 }

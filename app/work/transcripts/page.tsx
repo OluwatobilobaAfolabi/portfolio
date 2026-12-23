@@ -241,7 +241,7 @@ export default function TranscriptsCaseStudy() {
       </CaseStudy>
 
       <CaseStudyNav
-        previousHref="/work/cardplug"
+        previousHref="/work/viciad"
         nextHref="/work/zeus"
         projectHref="https://btctranscripts.com/"
       />

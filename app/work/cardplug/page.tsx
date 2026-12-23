@@ -281,38 +281,37 @@ export default function CardplugCaseStudy() {
           </div>
         </Band>
 
-        {/* Rewards */}
-        <Band className="flex flex-col gap-16 py-[76px]">
-          <HeadingRow title="Rewards already worked, so we changed only the interface">
-            <div className="flex flex-col gap-5">
-              <Copy large>
-                Cardplug Rewards was focused on gamifying the user’s experience.
-                It was created to expand user growth by letting users refer
-                their friends and earn a reward. We redesigned only the
-                interface because the experience was already working for
-                Cardplug.
-              </Copy>
-              <Copy large>
-                Because we had improved our design system and added
-                illustrations, improving the UI was easy to implement.
-              </Copy>
-            </div>
-          </HeadingRow>
-          <div className="grid gap-x-10 gap-y-16 lg:grid-cols-3">
-            {REWARDS.map(({ title, before, after }, i) => (
-              <article key={title} className="flex flex-col gap-7">
-                <H3>{title}</H3>
-                <div className="grid grid-cols-2 gap-4">
-                  <PhoneTile caption="Before">
-                    <Phone name={`rewards-old-${i + 1}`} alt={before} />
-                  </PhoneTile>
-                  <PhoneTile caption="After">
-                    <Phone name={`rewards-new-${i + 1}`} alt={after} />
-                  </PhoneTile>
-                </div>
-              </article>
-            ))}
+        {/* Rewards: the text takes the first cell of a two-by-two grid, so each
+            comparison gets half the page. */}
+        <Band className="grid gap-x-8 gap-y-16 py-[76px] lg:grid-cols-2">
+          {/* The 2px lift lines the tops of the capitals up with the smaller
+              heading beside it. */}
+          <div className="flex flex-col gap-6 lg:-mt-0.5">
+            <H2>Rewards already worked, so we changed only the interface</H2>
+            <Copy large>
+              Cardplug Rewards was focused on gamifying the user’s experience.
+              It was created to expand user growth by letting users refer their
+              friends and earn a reward. We redesigned only the interface
+              because the experience was already working for Cardplug.
+            </Copy>
+            <Copy large>
+              Because we had improved our design system and added illustrations,
+              improving the UI was easy to implement.
+            </Copy>
           </div>
+          {REWARDS.map(({ title, before, after }, i) => (
+            <article key={title} className="flex flex-col gap-7">
+              <H3>{title}</H3>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <PhoneTile caption="Before">
+                  <Phone name={`rewards-old-${i + 1}`} alt={before} />
+                </PhoneTile>
+                <PhoneTile caption="After">
+                  <Phone name={`rewards-new-${i + 1}`} alt={after} />
+                </PhoneTile>
+              </div>
+            </article>
+          ))}
         </Band>
 
         {/* Metrics, on Cardplug's blue */}
@@ -349,7 +348,7 @@ export default function CardplugCaseStudy() {
 
       <CaseStudyNav
         previousHref="/work/divest"
-        nextHref="/work/transcripts"
+        nextHref="/work/viciad"
         projectHref="#"
       />
     </>

@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 
 /*
- * The case-study layout, shared by all four pages: a two-column intro,
+ * The case-study layout, shared by every case study: a two-column intro,
  * full-width bands, statement headings and framed screens.
  *
  * Colours come from the `cs-*` tokens in globals.css, which follow the site
@@ -57,13 +57,15 @@ export function Band({
 /** Two equal columns, centred on each other: usually a picture and its text. */
 export function SplitBand({
   band,
+  padding = "py-[76px]",
   children,
 }: {
   band?: string;
+  padding?: string;
   children: ReactNode;
 }) {
   return (
-    <Band band={band} className={`${TWO_UP} items-center gap-16 py-[76px]`}>
+    <Band band={band} className={`${TWO_UP} items-center gap-16 ${padding}`}>
       {children}
     </Band>
   );
@@ -102,17 +104,23 @@ export function Intro({
     <Band className="grid grid-cols-[repeat(auto-fit,minmax(min(480px,100%),1fr))] items-center gap-12 pt-[72px] pb-[88px]">
       <div className="flex flex-col gap-7">
         <p className="font-medium text-cs-body">{eyebrow}</p>
-        <h1
-          className={`${DISPLAY} text-[clamp(44px,6vw,84px)] leading-none tracking-[-0.03em]`}
-        >
-          {title}
-        </h1>
+        <H1>{title}</H1>
         <p className="max-w-[34em] text-[21px] leading-[1.5] text-pretty text-cs-body">
           {children}
         </p>
       </div>
       {media}
     </Band>
+  );
+}
+
+export function H1({ children }: { children: ReactNode }) {
+  return (
+    <h1
+      className={`${DISPLAY} text-[clamp(44px,6vw,84px)] leading-none tracking-[-0.03em]`}
+    >
+      {children}
+    </h1>
   );
 }
 

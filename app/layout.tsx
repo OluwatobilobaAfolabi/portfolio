@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Ubuntu, Work_Sans } from "next/font/google";
+import Loader from "./components/loader/Loader";
+import { LOADER_GATE } from "./components/loader/gate";
 import "./globals.css";
 
 /* Headings, across the whole site. */
@@ -49,8 +51,10 @@ export default function RootLayout({
             __html: `(function(){try{var s=localStorage.getItem("theme");var d=s?s==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;if(d)document.documentElement.classList.add("dark");}catch(e){}})();`,
           }}
         />
+        <script dangerouslySetInnerHTML={{ __html: LOADER_GATE }} />
       </head>
       <body>
+        <Loader />
         {children}
       </body>
     </html>

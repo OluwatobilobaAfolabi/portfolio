@@ -1,4 +1,3 @@
-import Link from "next/link";
 import {
   DIVIDER,
   DOCK,
@@ -6,6 +5,7 @@ import {
   TOOL_DISABLED,
   TOOL_IDLE,
 } from "../dock";
+import LiquidLink from "../liquid/LiquidLink";
 import ThemeToggle from "../ThemeToggle";
 
 /*
@@ -71,9 +71,9 @@ function Step({
     );
   }
   return (
-    <Link href={href} className={TOOL_IDLE} aria-label={label}>
+    <LiquidLink href={href} className={TOOL_IDLE} label={label}>
       {content}
-    </Link>
+    </LiquidLink>
   );
 }
 
@@ -89,13 +89,13 @@ export default function CaseStudyNav({
 }) {
   return (
     <nav aria-label="Case study" className={DOCK}>
-      <Link href="/" className={TOOL_IDLE} aria-label="Home">
+      <LiquidLink href="/" className={TOOL_IDLE} label="Home">
         <Icon>
           <path d="M3 10.5L12 3l9 7.5" />
           <path d="M5 9.5V21h14V9.5" />
         </Icon>
         <span className="hidden sm:inline">Home</span>
-      </Link>
+      </LiquidLink>
 
       <Divider />
 
