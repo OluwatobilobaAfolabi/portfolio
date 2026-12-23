@@ -377,10 +377,18 @@ function buildMesh(): Float32Array {
   return new Float32Array(out);
 }
 
-/** The strokes seen straight on, as SVG paths. */
-export function flatOutlines() {
+/** The strokes seen straight on, as SVG paths. With `inDepth`, nearer parts
+    are larger, which lines them up with the metal facing front. */
+export function flatOutlines(inDepth = false) {
+  const project = ([x, y]: [number, number], z: number): [number, number] => {
+    const size = inDepth ? CAMERA / (CAMERA - z / UNIT) : 1;
+    return [CENTRE + (x - CENTRE) * size, CENTRE + (y - CENTRE) * size];
+  };
   return STROKES.map((stroke) => {
-    const knots = trace(stroke, 4);
+    const knots = trace(stroke, 4).map(({ at, near, press, z }) => ({
+      at: project(at, z),
+      near: project(near, z + stroke.lift * press),
+    }));
     const quads = knots.slice(1).map((to, i) => {
       const from = knots[i];
       const spots = [from.at, from.near, to.near, to.at];

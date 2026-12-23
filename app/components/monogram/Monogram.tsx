@@ -23,7 +23,23 @@ export default function Monogram({ className }: { className: string }) {
       frame.current?.setAttribute("data-ready", ""),
     );
     scene.current = running;
-    return () => running.stop();
+
+    // The loader hands its own TA over facing front, so wait for it like that
+    const root = document.documentElement;
+    const loading = () => root.hasAttribute("data-loading");
+    const handover = new MutationObserver(() => {
+      if (loading()) return;
+      handover.disconnect();
+      running.setPaused(false);
+    });
+    if (loading()) {
+      running.setPaused(true);
+      handover.observe(root, { attributeFilter: ["data-loading"] });
+    }
+    return () => {
+      handover.disconnect();
+      running.stop();
+    };
   }, []);
 
   const toggle = () => {
@@ -32,7 +48,11 @@ export default function Monogram({ className }: { className: string }) {
   };
 
   return (
-    <div ref={frame} className={`group relative aspect-[1.44] ${className}`}>
+    <div
+      ref={frame}
+      data-monogram
+      className={`group relative aspect-[1.44] ${className}`}
+    >
       <svg
         viewBox="-213 11 1464 1016"
         aria-hidden

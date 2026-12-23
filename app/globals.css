@@ -266,3 +266,24 @@
 [data-loading=""] {
   overflow: hidden;
 }
+/* The loader's TA stands in for the hero's until it has reached its place. */
+[data-loading] main [data-monogram] {
+  visibility: hidden;
+}
+/* Metal sweeps across the drawing as --metal goes from 0 to 1. */
+.cv-loader-metal {
+  --sweep: calc(var(--metal, 0) * 125%);
+  mask-image: linear-gradient(
+    105deg,
+    #000 calc(var(--sweep) - 25%),
+    transparent var(--sweep)
+  );
+}
+.cv-loader-lines {
+  --sweep: calc(var(--metal, 0) * 125%);
+  mask-image: linear-gradient(
+    105deg,
+    transparent calc(var(--sweep) - 25%),
+    #000 var(--sweep)
+  );
+}
